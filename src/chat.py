@@ -11,6 +11,8 @@ def reply(text, image_bytes, history):
 
     if image_bytes:
         try:
+            if not classifier.looks_like_leaf(image_bytes):
+                return "This does not look like a plant leaf. Please scan one leaf, close up, in good light."
             name, conf = classifier.diagnose(image_bytes)[0]
         except Exception:
             return "The photo could not be opened. Please try again with a JPG or PNG image."
